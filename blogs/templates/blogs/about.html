@@ -1,0 +1,58 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}About me · yw的博客{% endblock %}
+
+{% block header %}
+<header class="masthead" style="background-image: url('{% static 'blogs/img/home-bg.jpg' %}')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="page-heading">
+          <h1>About me</h1>
+          <span class="subheading">Nice to meet you — this is who writes here.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 px-lg-5">
+  <div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
+      <div class="profile-card text-center mb-5">
+        <img src="{% static 'blogs/img/avatar.jpg' %}" alt="yw的头像" class="avatar-xl mb-3">
+        <h2 class="mb-1">yw</h2>
+        <p class="text-muted mb-3">@yw62</p>
+        <p class="profile-bio mb-0">
+          I am a student learning Python and web development. I write about what I build
+          with Django, the bugs I fix along the way, and the small wins that keep me going.
+        </p>
+      </div>
+
+      <h3 class="mb-3">What I write about</h3>
+      <ul class="profile-list mb-4">
+        <li>Learning Python and Django step by step</li>
+        <li>Building small web apps from scratch</li>
+        <li>Notes on debugging and problem solving</li>
+      </ul>
+
+      <h3 class="mb-3">Quick facts</h3>
+      <table class="table profile-table mb-4">
+        <tbody>
+          <tr><th scope="row">Name</th><td>yw</td></tr>
+          <tr><th scope="row">Username</th><td>yw62</td></tr>
+          <tr><th scope="row">Focus</th><td>Python · Django · Web development</td></tr>
+          <tr><th scope="row">GitHub</th><td><a href="https://github.com/yangwei-code62" target="_blank" rel="noopener">github.com/yangwei-code62</a></td></tr>
+        </tbody>
+      </table>
+
+      <div class="text-center mb-5">
+        <a class="btn btn-primary text-uppercase" href="{% url 'blogs:home' %}">Read my posts</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

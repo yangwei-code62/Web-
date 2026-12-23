@@ -13,6 +13,10 @@ def home(request):
     return render(request, "blogs/home.html", {"posts": posts})
 
 
+def about(request):
+    return render(request, "blogs/about.html")
+
+
 def post_detail(request, pk):
     post = get_object_or_404(BlogPost, pk=pk)
     return render(request, "blogs/post_detail.html", {"post": post})

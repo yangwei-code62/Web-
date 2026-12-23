@@ -61,3 +61,237 @@ h1, h2, h3, h4, h5, h6,
   max-width: 540px;
   margin: 0 auto;
 }
+
+/* 头像与个人资料 */
+.avatar-xl {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 24px rgba(30, 58, 138, .25);
+  object-fit: cover;
+}
+
+.avatar-md {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  object-fit: cover;
+}
+
+.profile-card {
+  background: #f8f9fb;
+  border-radius: 16px;
+  padding: 2.2rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+}
+
+.profile-bio {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: #444;
+}
+
+.profile-list {
+  padding-left: 1.2rem;
+}
+
+.profile-list li {
+  margin-bottom: .4rem;
+}
+
+.profile-table th {
+  width: 32%;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== 深色主题 ===== */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0f1115;
+  color: #e6e9ef;
+}
+
+a {
+  color: #7aa2ff;
+}
+
+a:hover,
+a:focus {
+  color: #a8c5ff;
+}
+
+hr {
+  border-color: #2a3342;
+  opacity: 1;
+}
+
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* 顶部大图加深遮罩，白字更突出 */
+.masthead::before {
+  background-color: #0b1020;
+  opacity: 0.62;
+}
+
+/* 导航栏：顶部透明，滚动后深色固定 */
+#mainNav.is-fixed {
+  background-color: rgba(15, 17, 21, 0.92);
+  border-bottom: 1px solid #2a3342;
+  backdrop-filter: blur(8px);
+}
+
+#mainNav.is-fixed .navbar-brand,
+#mainNav.is-fixed .navbar-nav > li.nav-item > a.nav-link {
+  color: #f1f5f9;
+}
+
+#mainNav.is-fixed .navbar-brand:hover,
+#mainNav.is-fixed .navbar-nav > li.nav-item > a.nav-link:hover {
+  color: #7aa2ff;
+}
+
+/* 导航里的 Hi, username 与登出按钮 */
+#mainNav .navbar-nav .nav-link {
+  color: #e6e9ef;
+}
+
+#mainNav .navbar-nav .nav-link:hover {
+  color: #7aa2ff;
+}
+
+#mainNav button.nav-link {
+  color: #e6e9ef;
+}
+
+/* 文章列表 */
+.post-preview > a {
+  color: #f1f5f9;
+}
+
+.post-preview > a:hover,
+.post-preview > a:focus {
+  color: #7aa2ff;
+}
+
+.post-preview .post-subtitle {
+  color: #94a3b8;
+}
+
+.post-meta {
+  color: #94a3b8;
+}
+
+.post-meta a {
+  color: #7aa2ff;
+}
+
+/* 文章正文 */
+article {
+  color: #dbe2ee;
+}
+
+article blockquote {
+  border-left: 4px solid #7aa2ff;
+  padding-left: 1rem;
+  color: #a9b6c9;
+  font-style: italic;
+}
+
+/* 按钮 */
+.btn-primary {
+  --bs-btn-bg: #2f6fed;
+  --bs-btn-border-color: #2f6fed;
+  --bs-btn-hover-bg: #255fd0;
+  --bs-btn-hover-border-color: #255fd0;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #cbd5e1;
+  --bs-btn-border-color: #475569;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #334155;
+  --bs-btn-hover-border-color: #334155;
+}
+
+/* 表单 */
+.post-form input[type="text"],
+.post-form input[type="password"],
+.post-form textarea {
+  background-color: #12161d;
+  border-color: #2a3342;
+  color: #e6e9ef;
+}
+
+.post-form input:focus,
+.post-form textarea:focus {
+  border-color: #7aa2ff;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(122, 162, 255, 0.2);
+}
+
+.post-form .helptext,
+.post-form .helptext ul {
+  color: #94a3b8;
+}
+
+/* 个人资料卡 */
+.profile-card {
+  background: #161b24;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.profile-bio {
+  color: #cbd5e1;
+}
+
+.profile-table {
+  --bs-table-color: #e6e9ef;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #2a3342;
+}
+
+.profile-table a {
+  color: #7aa2ff;
+}
+
+/* 页脚 */
+footer.border-top {
+  border-color: #2a3342 !important;
+}
+
+footer {
+  color: #94a3b8;
+}
+
+/* 文章插图 */
+.post-figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.post-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid #2a3342;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.post-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
