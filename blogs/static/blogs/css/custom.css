@@ -1,0 +1,63 @@
+/* 本地样式补充：字体回退到系统字体，不依赖外部 CDN */
+body {
+  font-family: "Lora", Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.post-meta,
+.site-heading .subheading,
+.post-heading .meta,
+.post-heading .subheading,
+.navbar-nav .nav-link {
+  font-family: "Open Sans", "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+}
+
+/* 导航栏里的登出按钮伪装成普通链接 */
+.navbar button.nav-link {
+  border: 0;
+  background: none;
+}
+
+/* 表单控件（form.as_p 生成的输入框） */
+.post-form p {
+  margin-bottom: 1rem;
+}
+
+.post-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+
+.post-form input[type="text"],
+.post-form input[type="password"],
+.post-form textarea {
+  display: block;
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid #ced4da;
+  border-radius: .25rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.post-form textarea {
+  min-height: 220px;
+}
+
+.post-form .helptext,
+.post-form .helptext ul {
+  font-size: .9rem;
+  color: #6c757d;
+}
+
+.post-form .errorlist {
+  color: #b02a37;
+  padding-left: 1.1rem;
+}
+
+.auth-card {
+  max-width: 540px;
+  margin: 0 auto;
+}

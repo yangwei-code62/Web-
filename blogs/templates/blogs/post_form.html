@@ -1,0 +1,38 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}{% if is_edit %}Edit post{% else %}New post{% endif %} · Mina's Blog{% endblock %}
+
+{% block header %}
+<header class="masthead" style="background-image: url('{% static 'blogs/img/post-bg.jpg' %}')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="page-heading">
+          <h1>{% if is_edit %}Edit post{% else %}New post{% endif %}</h1>
+          <span class="subheading">
+            {% if is_edit %}Update your story and save it.{% else %}Write something and share it with the world.{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 px-lg-5">
+  <div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
+      <form method="post" class="post-form mb-5">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary text-uppercase">Save</button>
+        {% if is_edit %}
+          <a class="btn btn-outline-secondary text-uppercase ms-2" href="{% url 'blogs:post_detail' post.pk %}">Cancel</a>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

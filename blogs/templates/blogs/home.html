@@ -1,0 +1,42 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block header %}
+<header class="masthead" style="background-image: url('{% static 'blogs/img/home-bg.jpg' %}')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="site-heading">
+          <h1>Hi, I'm Mina</h1>
+          <span class="subheading">I write about learning Python, Django, and building small web apps from scratch. Everything here is public — no account needed to read.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 px-lg-5">
+  <div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
+      {% for post in posts %}
+        <!-- Post preview -->
+        <div class="post-preview">
+          <a href="{% url 'blogs:post_detail' post.pk %}">
+            <h2 class="post-title">{{ post.title }}</h2>
+            <h3 class="post-subtitle">{{ post.text|truncatewords:18 }}</h3>
+          </a>
+          <p class="post-meta">
+            Posted by {{ post.owner.username }}
+            on {{ post.date_added|date:"Y-m-d H:i" }}
+          </p>
+        </div>
+        {% if not forloop.last %}<hr class="my-4" />{% endif %}
+      {% empty %}
+        <p class="text-center text-muted my-5">No posts yet. Check back soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
