@@ -1,0 +1,36 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}403 Forbidden{% endblock %}
+
+{% block header %}
+<header class="masthead" style="background-image: url('{% static 'blogs/img/post-bg.jpg' %}')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="post-heading">
+          <h1>403 Forbidden</h1>
+          <span class="meta">Edit refused</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 px-lg-5">
+  <div class="row gx-4 gx-lg-5 justify-content-center">
+    <div class="col-md-10 col-lg-8 col-xl-7">
+      <p>You can only edit your own posts. This post belongs to another author, so your change was refused.</p>
+      <p class="text-muted">
+        {% if user.is_authenticated %}
+          Signed in as <strong>{{ user.username }}</strong>.
+        {% endif %}
+        The edit view checks the signed-in user against the post owner before processing the form.
+      </p>
+      <p class="mt-4"><a href="{% url 'blogs:home' %}">← Back to all posts</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
